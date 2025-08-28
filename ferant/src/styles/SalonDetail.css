@@ -1,0 +1,85 @@
+/* src/styles/SalonDetail.css */
+
+.salon-detail-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: 'Vazirmatn', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+.salon-detail-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.salon-detail-container p {
+  font-size: 1.1em;
+  color: #555;
+}
+
+.salon-detail-container .section {
+  margin-top: 30px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.salon-detail-container .section h3 {
+  color: #6a1b9a; /* یک رنگ جذاب */
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.list-items {
+  list-style: none;
+  padding: 0;
+}
+
+.list-items li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+  color: #444;
+}
+
+.list-items li:last-child {
+  border-bottom: none;
+}
+
+.loading-container, .error-container, .not-found-container {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #777;
+}
+
+.error-container {
+  color: #d32f2f;
+}
+
+.book-now-btn {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin-top: 30px;
+  font-size: 1.2em;
+  color: #fff;
+  background-color: #6a1b9a;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.book-now-btn:hover {
+  background-color: #4a148c;
+}

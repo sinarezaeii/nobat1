@@ -1,0 +1,33 @@
+/* src/styles/MarketingPanel.css */
+
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.half-width {
+    flex-basis: 50%;
+}
+
+.half-width input {
+    width: 100%;
+}
+
+.reports-section {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.reports-section h3 {
+    text-align: center;
+    color: #4a148c;
+    margin-bottom: 20px;
+}
+
+.reports-section .placeholder-text {
+    text-align: center;
+    color: #777;
+    font-style: italic;
+}

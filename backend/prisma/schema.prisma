@@ -1,0 +1,351 @@
+// schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id                Int                  @id @default(autoincrement())
+  phone             String               @unique
+  password          String
+  role              String               @default("customer")
+  loyaltyPoints     Int                  @default(0)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  Wallet            UserWallet?
+  bookings          Booking[]
+  notifications     Notification[]
+  reviews           Review[]
+  paymentTransactions PaymentTransaction[]
+  customerHistory   CustomerHistory?
+}
+
+model Salon {
+  id                 Int                  @id @default(autoincrement())
+  name               String               @unique
+  phone              String
+  password           String
+  accessToken        String?              @unique
+  isPaid             Boolean              @default(false)
+  isSmsPanelEnabled  Boolean              @default(true)
+  permissions        String               @default("send_sms,manage_promotions,manage_discounts")
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  Wallet             SalonWallet?
+  Services           Service[]
+  Staffs             Staff[]
+  Images             Image[]
+  bookings           Booking[]
+  Reviews            Review[]
+  WorkingHours       WorkingHours[]
+  DayOffs            DayOff[]
+  SmsReports         SmsReport[]
+  ScheduledMessages  ScheduledMessage[]
+  DiscountCodes      DiscountCode[]
+  Promotions         Promotion[]
+  Consumables        Consumable[]
+  Settlements        Settlement[]
+  ServiceCosts       ServiceCost[]
+  bankCardNumber     String?
+  bankAccountNumber  String?
+  bankAccountOwner   String?
+}
+
+model UserWallet {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique
+  balance   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SalonWallet {
+  id        Int      @id @default(autoincrement())
+  salonId   Int      @unique
+  balance   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  salon     Salon    @relation(fields: [salonId], references: [id])
+}
+
+model Service {
+  id               Int      @id @default(autoincrement())
+  salonId          Int
+  staffId          Int?
+  name             String
+  price            Int
+  prepaymentAmount Int?
+  duration         Int
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  salon            Salon    @relation(fields: [salonId], references: [id])
+  staff            Staff?   @relation(fields: [staffId], references: [id])
+  bookings         Booking[]
+}
+
+model Staff {
+  id                Int                    @id @default(autoincrement())
+  salonId           Int
+  name              String
+  role              String                 @default("staff")
+  permissions       String                 @default("[]")
+  bankCardNumber    String?
+  bankAccountNumber String?
+  bankAccountOwner  String?
+  createdAt         DateTime               @default(now())
+  updatedAt         DateTime               @updatedAt
+  salon             Salon                  @relation(fields: [salonId], references: [id])
+  services          Service[]
+  bookings          Booking[]
+  Reviews           Review[]
+  WorkingHours      WorkingHours[]
+  DayOffs           DayOff[]
+  payrolls          Payroll[]
+  performanceMetrics StaffPerformanceMetric[]
+}
+
+model Booking {
+  id                 Int                 @id @default(autoincrement())
+  customerId         Int
+  salonId            Int
+  staffId            Int
+  serviceId          Int
+  date               DateTime
+  startMin           Int
+  endMin             Int
+  amount             Int
+  discountUsed       Int                 @default(0)
+  status             String              @default("PENDING") // PENDING_PAYMENT, CONFIRMED, CANCELLED
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  customer           User                @relation(fields: [customerId], references: [id])
+  salon              Salon               @relation(fields: [salonId], references: [id])
+  staff              Staff               @relation(fields: [staffId], references: [id])
+  service            Service             @relation(fields: [serviceId], references: [id])
+  PaymentTransaction PaymentTransaction?
+  consumableUsages   ConsumableUsage[]
+}
+
+model Settlement {
+  id           Int      @id @default(autoincrement())
+  salonId      Int
+  amount       Int
+  status       String   @default("PENDING") // PENDING, COMPLETED
+  scheduledAt  DateTime
+  completedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  salon        Salon    @relation(fields: [salonId], references: [id])
+}
+
+model PaymentTransaction {
+  id        Int      @id @default(autoincrement())
+  bookingId Int      @unique
+  userId    Int
+  amount    Int
+  status    String   @default("PENDING")
+  type      String   @default("PREPAYMENT")
+  refId     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  booking   Booking  @relation(fields: [bookingId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  salonId   Int
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  salon     Salon    @relation(fields: [salonId], references: [id])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  salonId   Int?
+  staffId   Int?
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+  salon     Salon?   @relation(fields: [salonId], references: [id])
+  staff     Staff?   @relation(fields: [staffId], references: [id])
+}
+
+model WorkingHours {
+  id         Int      @id @default(autoincrement())
+  salonId    Int?
+  staffId    Int?
+  dayOfWeek  Int      @default(0) // 0 for Sunday, 6 for Saturday
+  startMin   Int
+  endMin     Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  salon      Salon?   @relation(fields: [salonId], references: [id])
+  staff      Staff?   @relation(fields: [staffId], references: [id])
+  @@unique([salonId, dayOfWeek])
+  @@unique([staffId, dayOfWeek])
+}
+
+model DayOff {
+  id        Int      @id @default(autoincrement())
+  salonId   Int?
+  staffId   Int?
+  date      DateTime
+  reason    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  salon     Salon?   @relation(fields: [salonId], references: [id])
+  staff     Staff?   @relation(fields: [staffId], references: [id])
+  @@unique([salonId, date])
+  @@unique([staffId, date])
+}
+
+model Notification {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SmsReport {
+  id             Int      @id @default(autoincrement())
+  salonId        Int
+  message        String
+  recipientCount Int
+  farazSmsId     String?
+  status         String
+  sentAt         DateTime @default(now())
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  salon          Salon    @relation(fields: [salonId], references: [id])
+}
+
+model ScheduledMessage {
+  id          Int      @id @default(autoincrement())
+  salonId     Int
+  message     String
+  recipients  String
+  scheduledAt DateTime
+  status      String   @default("PENDING") // PENDING, SENT, FAILED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  salon       Salon    @relation(fields: [salonId], references: [id])
+}
+
+model DiscountCode {
+  id            Int      @id @default(autoincrement())
+  code          String   @unique
+  salonId       Int
+  description   String?
+  discountType  String   @default("PERCENTAGE") // PERCENTAGE, FIXED_AMOUNT
+  discountValue Int
+  minAmount     Int      @default(0) // Minimum booking amount to apply discount
+  usageLimit    Int      @default(1)
+  usedCount     Int      @default(0)
+  expiryDate    DateTime
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  salon         Salon    @relation(fields: [salonId], references: [id])
+}
+
+model Promotion {
+  id          Int      @id @default(autoincrement())
+  salonId     Int
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  type        String   @default("DISCOUNT") // DISCOUNT, BOGO (Buy One Get One)
+  details     String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  salon       Salon    @relation(fields: [salonId], references: [id])
+}
+
+model Consumable {
+  id           Int      @id @default(autoincrement())
+  salonId      Int
+  name         String
+  unit         String
+  currentStock Float    @default(0.0)
+  minStock     Float    @default(10.0) // Threshold for low stock notification
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  salon        Salon    @relation(fields: [salonId], references: [id])
+  usages       ConsumableUsage[]
+}
+
+model ConsumableUsage {
+  id            Int      @id @default(autoincrement())
+  consumableId  Int
+  serviceId     Int?
+  bookingId     Int
+  amountUsed    Float
+  createdAt     DateTime @default(now())
+  consumable    Consumable @relation(fields: [consumableId], references: [id])
+  booking       Booking  @relation(fields: [bookingId], references: [id])
+}
+
+model ServiceCost {
+  id        Int      @id @default(autoincrement())
+  salonId   Int
+  serviceId Int      @unique
+  cost      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  salon     Salon    @relation(fields: [salonId], references: [id])
+}
+
+model Payroll {
+  id        Int      @id @default(autoincrement())
+  staffId   Int
+  amount    Int
+  startDate DateTime
+  endDate   DateTime
+  status    String   @default("PENDING") // PENDING, PAID
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  staff     Staff    @relation(fields: [staffId], references: [id])
+}
+
+model CustomerHistory {
+  id               Int      @id @default(autoincrement())
+  userId           Int      @unique
+  totalBookings    Int      @default(0)
+  totalSpent       Int      @default(0)
+  lastBookingDate  DateTime?
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  user             User     @relation(fields: [userId], references: [id])
+}
+
+model StaffPerformanceMetric {
+  id               Int      @id @default(autoincrement())
+  staffId          Int
+  startDate        DateTime
+  endDate          DateTime
+  totalBookings    Int
+  totalRevenue     Int
+  averageRating    Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  staff            Staff    @relation(fields: [staffId], references: [id])
+}
+

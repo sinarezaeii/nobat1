@@ -1,0 +1,13 @@
+/* src/styles/ManageServices.css */
+.manage-services-container {
+  padding: 20px;
+  text-align: right;
+}
+
+.manage-services-container h3 {
+  color: #555;
+}
+
+.manage-services-container form {
+  margin-bottom: 30px;
+}

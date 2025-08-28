@@ -1,0 +1,13 @@
+/* src/styles/ManageStaff.css */
+.manage-staff-container {
+  padding: 20px;
+  text-align: right;
+}
+
+.manage-staff-container h3 {
+  color: #555;
+}
+
+.manage-staff-container form {
+  margin-bottom: 30px;
+}

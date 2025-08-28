@@ -1,0 +1,35 @@
+/* src/styles/App.css */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f4f7f6;
+}
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #007bff;
+  text-decoration: none;
+}
+.loading-message, .error-message, .success-message {
+  text-align: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+.loading-message {
+  color: #007bff;
+  background-color: #e7f3ff;
+}
+.error-message {
+  color: #dc3545;
+  background-color: #f8d7da;
+}
+.success-message {
+  color: #28a745;
+  background-color: #d4edda;
+}

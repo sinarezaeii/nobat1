@@ -1,0 +1,27 @@
+/* src/styles/AppointmentList.css */
+
+.cancel-btn {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Vazirmatn', sans-serif;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  width: 150px;
+  align-self: flex-start; /* این خط دکمه را در سمت راست (در جهت RTL) قرار می‌دهد */
+}
+
+.cancel-btn:hover {
+  background-color: #d32f2f;
+}
+
+.form-message {
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  color: #333;
+}

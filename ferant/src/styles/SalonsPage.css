@@ -1,0 +1,78 @@
+/* src/styles/SalonsPage.css */
+
+.salons-page-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  font-family: 'Vazirmatn', sans-serif;
+  direction: rtl;
+  text-align: right;
+}
+
+.salons-page-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.salons-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.salon-card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  width: 280px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.salon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.salon-card h3 {
+  color: #6a1b9a;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.salon-card p {
+  color: #555;
+  font-size: 0.9em;
+}
+
+.salon-link {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 15px;
+  background-color: #4a148c;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.salon-link:hover {
+  background-color: #6a1b9a;
+}
+
+.salons-loading-container, .salons-error-container {
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2em;
+  color: #777;
+}
+
+.salons-error-container {
+  color: #d32f2f;
+}
